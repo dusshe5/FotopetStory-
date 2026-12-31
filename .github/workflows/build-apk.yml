@@ -1,4 +1,4 @@
-name: Build Fotopet APK
+name: Build Fotopet Native APK
 
 on:
   workflow_dispatch:
@@ -15,10 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract project
+      - name: Extract native project
         run: |
-          unzip FotopetStoryStudioAndroid_FIXED.zip
-          cd FotopetStoryStudioAndroid
+          unzip -o FotopetStoryStudioNative.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -30,16 +29,18 @@ jobs:
           gradle-version: '8.9'
 
       - uses: android-actions/setup-android@v4
+
       - name: Install Android SDK
         run: |
+          yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Build APK
+      - name: Build native APK
         run: |
-          cd FotopetStoryStudioAndroid
+          cd FotopetStoryStudioNative
           gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Fotopet-Story-Studio-APK
-          path: FotopetStoryStudioAndroid/app/build/outputs/apk/debug/app-debug.apk
+          name: Fotopet-Native-APK
+          path: FotopetStoryStudioNative/app/build/outputs/apk/debug/app-debug.apk
